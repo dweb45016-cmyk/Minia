@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية العلوم - جامعة المنيا | منصة التعلم الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal-overlay active">
+  <div class="modal-box">
+    <div class="modal-logo">
+      <div class="logo-emblem">⚗️</div>
+      <h2>كلية العلوم</h2>
+      <p>جامعة المنيا</p>
+    </div>
+    <h3 class="modal-title">مرحباً بك في منصة التعلم الذكي</h3>
+    <p class="modal-sub">سجّل دخولك للوصول إلى جميع الميزات</p>
+    <button class="google-btn" onclick="signInWithGoogle()">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      تسجيل الدخول بـ Google
+    </button>
+    <div class="divider"><span>أو</span></div>
+    <div class="form-group">
+      <input type="email" id="loginEmail" placeholder="البريد الإلكتروني الجامعي" class="form-input">
+    </div>
+    <div class="form-group">
+      <input type="password" id="loginPass" placeholder="كلمة المرور" class="form-input">
+    </div>
+    <button class="primary-btn full-width" onclick="loginManual()">دخول</button>
+    <p class="switch-auth">ليس لديك حساب؟ <span onclick="showRegister()">إنشاء حساب</span></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-logo">
+      <div class="logo-emblem">⚗️</div>
+      <h2>كلية العلوم</h2>
+    </div>
+    <h3 class="modal-title">إنشاء حساب جديد</h3>
+    <div class="form-group">
+      <input type="text" id="regName" placeholder="الاسم الكامل" class="form-input">
+    </div>
+    <div class="form-group">
+      <input type="email" id="regEmail" placeholder="البريد الإلكتروني" class="form-input">
+    </div>
+    <div class="form-group">
+      <select id="regDept" class="form-input">
+        <option value="">اختر القسم</option>
+        <option value="physics">الفيزياء</option>
+        <option value="chemistry">الكيمياء</option>
+        <option value="biology">الأحياء</option>
+        <option value="math">الرياضيات</option>
+        <option value="geology">الجيولوجيا</option>
+        <option value="cs">علوم الحاسب</option>
+        <option value="stats">الإحصاء</option>
+        <option value="biochem">الكيمياء الحيوية</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <input type="password" id="regPass" placeholder="كلمة المرور" class="form-input">
+    </div>
+    <button class="primary-btn full-width" onclick="registerUser()">إنشاء الحساب</button>
+    <p class="switch-auth">لديك حساب؟ <span onclick="showLogin()">تسجيل الدخول</span></p>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp" class="hidden">
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">⚗️</div>
+    <div class="nav-title">
+      <span class="nav-uni">جامعة المنيا</span>
+      <span class="nav-faculty">كلية العلوم</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showSection('home')">الرئيسية</a>
+    <a href="#" class="nav-link" onclick="showSection('departments')">الأقسام</a>
+    <a href="#" class="nav-link" onclick="showSection('exams')">الاختبارات</a>
+    <a href="#" class="nav-link" onclick="showSection('chat')">المساعد الذكي</a>
+    <a href="#" class="nav-link" onclick="showSection('explain')">الشرح والفيديو</a>
+  </div>
+  <div class="nav-user">
+    <div class="user-avatar" id="userAvatar">ط</div>
+    <span id="userName">الطالب</span>
+    <button class="logout-btn" onclick="logout()">خروج</button>
+  </div>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home" class="section active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🎓 منصة التعلم الذكي</div>
+      <h1 class="hero-title">اختبر نفسك<br><span class="grad-text">بالذكاء الاصطناعي</span></h1>
+      <p class="hero-desc">ارفع ملف مادتك وسيقوم الذكاء الاصطناعي باختبارك فيها، وتحديد مستواك، وتوجيهك للنجاح</p>
+      <div class="hero-btns">
+        <button class="primary-btn" onclick="showSection('exams')">ابدأ الاختبار الآن</button>
+        <button class="outline-btn" onclick="showSection('chat')">اسأل الذكاء الاصطناعي</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card1">🧪 اختبر نفسك</div>
+      <div class="floating-card card2">📊 تحديد المستوى</div>
+      <div class="floating-card card3">🤖 ذكاء اصطناعي</div>
+      <div class="hero-circle">
+        <div class="circle-inner">⚛️</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">أقسام علمية</span></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">أسئلة تفاعلية</span></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">مساعد ذكي</span></div>
+    <div class="stat"><span class="stat-num">AI</span><span class="stat-label">تحليل الملفات</span></div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card" onclick="showSection('exams')">
+      <div class="feature-icon">📄</div>
+      <h3>ارفع ملف وابدأ الاختبار</h3>
+      <p>ارفع PDF أو Word لمادتك وسيولد الذكاء الاصطناعي أسئلة منها فوراً</p>
+    </div>
+    <div class="feature-card" onclick="showSection('departments')">
+      <div class="feature-icon">🏛️</div>
+      <h3>أقسام الكلية</h3>
+      <p>تصفح ملفات كل قسم وادرس من مكتبة منظمة بالكاملة</p>
+    </div>
+    <div class="feature-card" onclick="showSection('chat')">
+      <div class="feature-icon">💬</div>
+      <h3>شات الذكاء الاصطناعي</h3>
+      <p>اسأل عن أي شيء لا تفهمه واحصل على شرح فوري بالعربي</p>
+    </div>
+    <div class="feature-card" onclick="showSection('explain')">
+      <div class="feature-icon">🎬</div>
+      <h3>الشرح بالفيديو والذكاء</h3>
+      <p>احصل على شرح مرئي وذكي لأي موضوع علمي</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS SECTION -->
+<section id="departments" class="section hidden">
+  <div class="section-header">
+    <h2>🏛️ أقسام كلية العلوم</h2>
+    <p>اختر قسمك لرفع ملفاتك أو تصفح المواد</p>
+  </div>
+  <div class="dept-grid" id="deptGrid">
+    <div class="dept-card" onclick="openDept('physics','الفيزياء','⚛️')">
+      <div class="dept-icon">⚛️</div>
+      <h3>قسم الفيزياء</h3>
+      <p>الفيزياء العامة، الكم، الكهرومغناطيسية، الميكانيكا</p>
+      <div class="dept-files" id="files-physics">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('chemistry','الكيمياء','🧪')">
+      <div class="dept-icon">🧪</div>
+      <h3>قسم الكيمياء</h3>
+      <p>الكيمياء العضوية، غير العضوية، التحليلية، الفيزيائية</p>
+      <div class="dept-files" id="files-chemistry">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('biology','الأحياء','🧬')">
+      <div class="dept-icon">🧬</div>
+      <h3>قسم الأحياء</h3>
+      <p>علم الخلية، الوراثة، الميكروبيولوجيا، البيئة</p>
+      <div class="dept-files" id="files-biology">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('math','الرياضيات','📐')">
+      <div class="dept-icon">📐</div>
+      <h3>قسم الرياضيات</h3>
+      <p>التفاضل والتكامل، الجبر الخطي، المعادلات التفاضلية</p>
+      <div class="dept-files" id="files-math">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('geology','الجيولوجيا','🪨')">
+      <div class="dept-icon">🪨</div>
+      <h3>قسم الجيولوجيا</h3>
+      <p>المعادن، الصخور، الجيولوجيا الهيكلية، الجيوفيزياء</p>
+      <div class="dept-files" id="files-geology">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('cs','علوم الحاسب','💻')">
+      <div class="dept-icon">💻</div>
+      <h3>قسم علوم الحاسب</h3>
+      <p>البرمجة، قواعد البيانات، الشبكات، الذكاء الاصطناعي</p>
+      <div class="dept-files" id="files-cs">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('stats','الإحصاء','📊')">
+      <div class="dept-icon">📊</div>
+      <h3>قسم الإحصاء</h3>
+      <p>الإحصاء الرياضي، البحوث، نظرية الاحتمالات</p>
+      <div class="dept-files" id="files-stats">0 ملف</div>
+    </div>
+    <div class="dept-card" onclick="openDept('biochem','الكيمياء الحيوية','🔬')">
+      <div class="dept-icon">🔬</div>
+      <h3>قسم الكيمياء الحيوية</h3>
+      <p>الإنزيمات، الأيض، البيولوجيا الجزيئية</p>
+      <div class="dept-files" id="files-biochem">0 ملف</div>
+    </div>
+  </div>
+
+  <!-- Department Files Panel -->
+  <div id="deptPanel" class="dept-panel hidden">
+    <div class="panel-header">
+      <button class="back-btn" onclick="closeDept()">← رجوع</button>
+      <h3 id="panelTitle">الفيزياء</h3>
+    </div>
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">📁</div>
+      <p>اسحب ملفك هنا أو انقر للرفع</p>
+      <p class="upload-sub">PDF, Word, PowerPoint مدعومة</p>
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" onchange="handleFileUpload(event)" hidden>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">اختر ملف</button>
+    </div>
+    <div id="filesList" class="files-list"></div>
+  </div>
+</section>
+
+<!-- EXAMS SECTION -->
+<section id="exams" class="section hidden">
+  <div class="section-header">
+    <h2>📝 اختبر نفسك بالذكاء الاصطناعي</h2>
+    <p>ارفع ملف مادتك وسيولد الذكاء الاصطناعي أسئلة دقيقة منها</p>
+  </div>
+
+  <div id="examSetup" class="exam-setup">
+    <div class="setup-card">
+      <h3>🎯 اختر طريقة الاختبار</h3>
+      <div class="exam-options">
+        <div class="exam-opt active" onclick="selectExamType('file')" id="opt-file">
+          <span>📄</span> ارفع ملف للاختبار
+        </div>
+        <div class="exam-opt" onclick="selectExamType('topic')" id="opt-topic">
+          <span>📚</span> اختر موضوع من الأقسام
+        </div>
+      </div>
+
+      <div id="fileExamArea">
+        <div class="upload-zone small" id="examUploadZone">
+          <p>ارفع ملف المادة (PDF, Word)</p>
+          <input type="file" id="examFileInput" accept=".pdf,.doc,.docx,.txt" onchange="handleExamFile(event)" hidden>
+          <button class="upload-btn" onclick="document.getElementById('examFileInput').click()">اختر الملف</button>
+        </div>
+        <div id="filePreview" class="file-preview hidden">
+          <span id="fileName">📄 اسم الملف</span>
+          <span class="file-ready">✅ جاهز</span>
+        </div>
+      </div>
+
+      <div id="topicExamArea" class="hidden">
+        <select class="form-input" id="examDept">
+          <option value="">اختر القسم</option>
+          <option value="physics">الفيزياء</option>
+          <option value="chemistry">الكيمياء</option>
+          <option value="biology">الأحياء</option>
+          <option value="math">الرياضيات</option>
+          <option value="geology">الجيولوجيا</option>
+          <option value="cs">علوم الحاسب</option>
+          <option value="stats">الإحصاء</option>
+          <option value="biochem">الكيمياء الحيوية</option>
+        </select>
+        <input type="text" id="examTopic" class="form-input" placeholder="اكتب الموضوع المحدد (مثال: قوانين نيوتن)">
+      </div>
+
+      <div class="exam-settings">
+        <div class="setting-row">
+          <label>عدد الأسئلة:</label>
+          <select id="qCount" class="form-input small">
+            <option value="5">5 أسئلة</option>
+            <option value="10" selected>10 أسئلة</option>
+            <option value="15">15 سؤال</option>
+            <option value="20">20 سؤال</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>نوع الأسئلة:</label>
+          <select id="qType" class="form-input small">
+            <option value="mixed">متنوع (اختيار + صح/خطأ + مقالي)</option>
+            <option value="mcq">اختيار من متعدد فقط</option>
+            <option value="tf">صح أو خطأ فقط</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="primary-btn full-width" onclick="generateExam()" id="startExamBtn">
+        🤖 توليد الاختبار بالذكاء الاصطناعي
+      </button>
+    </div>
+  </div>
+
+  <!-- Exam in Progress -->
+  <div id="examArea" class="hidden">
+    <div class="exam-header">
+      <div class="exam-info">
+        <span id="examTitle">اختبار الذكاء الاصطناعي</span>
+        <span class="exam-progress" id="examProgress">السؤال 1 من 10</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:10%"></div>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="exam-nav">
+      <button class="outline-btn" onclick="prevQuestion()" id="prevBtn" disabled>السابق</button>
+      <button class="primary-btn" onclick="nextQuestion()" id="nextBtn">التالي</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsArea" class="hidden">
+    <div class="results-card">
+      <div class="results-emoji" id="resultsEmoji">🎉</div>
+      <h2 id="resultsTitle">نتيجة الاختبار</h2>
+      <div class="score-circle">
+        <span id="scoreNum">0</span>
+        <span class="score-total" id="scoreTotal">/10</span>
+      </div>
+      <div class="level-badge" id="levelBadge">المستوى: ممتاز</div>
+      <div id="resultsDetails" class="results-details"></div>
+      <div class="results-btns">
+        <button class="primary-btn" onclick="retakeExam()">إعادة الاختبار</button>
+        <button class="outline-btn" onclick="showSection('chat')">اسأل عن الأخطاء</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT SECTION -->
+<section id="chat" class="section hidden">
+  <div class="chat-container">
+    <div class="chat-sidebar">
+      <h3>💬 المساعد الذكي</h3>
+      <p>اسألني عن أي شيء في المواد العلمية</p>
+      <div class="quick-topics">
+        <p class="qt-title">أسئلة سريعة:</p>
+        <button class="qt-btn" onclick="quickAsk('اشرح لي قانون نيوتن الثاني بطريقة مبسطة')">قانون نيوتن</button>
+        <button class="qt-btn" onclick="quickAsk('ما هو الفرق بين الاحتراق التام والناقص؟')">الاحتراق الكيميائي</button>
+        <button class="qt-btn" onclick="quickAsk('اشرح لي انقسام الخلية الميوزي')">انقسام الخلية</button>
+        <button class="qt-btn" onclick="quickAsk('ما هو التكامل وكيف يُحسب؟')">التكامل الرياضي</button>
+        <button class="qt-btn" onclick="quickAsk('اشرح الجاذبية الأرضية وتطبيقاتها')">الجاذبية</button>
+      </div>
+    </div>
+    <div class="chat-main">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg ai-msg">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-content">
+            <p>مرحباً! أنا مساعدك الذكي في كلية العلوم - جامعة المنيا 👋</p>
+            <p>يمكنني مساعدتك في:</p>
+            <ul>
+              <li>✅ شرح المفاهيم العلمية بطريقة مبسطة</li>
+              <li>✅ حل المسائل الرياضية والفيزيائية</li>
+              <li>✅ الإجابة على أسئلة الكيمياء والأحياء</li>
+              <li>✅ مراجعة أي موضوع تدرسه</li>
+            </ul>
+            <p>اسألني ما تريد! 😊</p>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <textarea id="chatInput" class="chat-textarea" placeholder="اكتب سؤالك هنا..." rows="2" onkeydown="handleChatKey(event)"></textarea>
+        <button class="send-btn" onclick="sendMessage()">إرسال ➤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLAIN SECTION -->
+<section id="explain" class="section hidden">
+  <div class="section-header">
+    <h2>🎬 الشرح بالذكاء الاصطناعي والفيديو</h2>
+    <p>احصل على شرح شامل لأي موضوع علمي مع فيديوهات توضيحية</p>
+  </div>
+
+  <div class="explain-container">
+    <div class="explain-search">
+      <input type="text" id="explainTopic" class="form-input large" placeholder="اكتب الموضوع الذي تريد شرحه (مثال: الموجات الكهرومغناطيسية)">
+      <select id="explainDept" class="form-input">
+        <option value="">كل الأقسام</option>
+        <option value="physics">الفيزياء</option>
+        <option value="chemistry">الكيمياء</option>
+        <option value="biology">الأحياء</option>
+        <option value="math">الرياضيات</option>
+        <option value="geology">الجيولوجيا</option>
+        <option value="cs">علوم الحاسب</option>
+        <option value="stats">الإحصاء</option>
+      </select>
+      <button class="primary-btn" onclick="getExplanation()">🤖 اشرح لي</button>
+    </div>
+
+    <div id="explainResult" class="explain-result hidden">
+      <div class="explain-tabs">
+        <button class="tab-btn active" onclick="showTab('aiExplain')">🤖 الشرح بالذكاء الاصطناعي</button>
+        <button class="tab-btn" onclick="showTab('videoExplain')">🎬 فيديوهات تعليمية</button>
+      </div>
+
+      <div id="aiExplain" class="tab-content active">
+        <div id="aiExplainContent" class="ai-explain-box"></div>
+      </div>
+
+      <div id="videoExplain" class="tab-content hidden">
+        <div id="videoGrid" class="video-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end mainApp -->
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <p id="loadingText">يعمل الذكاء الاصطناعي...</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
